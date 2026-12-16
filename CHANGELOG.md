@@ -1,0 +1,382 @@
+# Cambios
+
+Todas las versiones de Sorteo Assetto Corsa. La más nueva va arriba.
+Las apps de escritorio se actualizan solas desde las Releases del repo público.
+
+<!-- Cómo se escribe: ver "Changelog" en CLAUDE.md. Lo que todavía no sale va en "Sin publicar". -->
+
+## [Sin publicar]
+
+## [1.20.1] - 2026-12-15
+
+### Nuevo
+- Análisis → Avanzado: si la app no encuentra Telemetrick en tu PC te avisa una vez y te explica cómo instalarlo y configurarlo, con el enlace de descarga. Al final de la pestaña también está la guía, por si tu amigo no ve sus prácticas.
+- Llantas: el auto visto desde arriba, con las medidas reales de cada auto (distancia entre ejes y ancho de vía), y cada llanta en tres franjas (exterior, centro, interior) y colores por temperatura (fría, en ventana, caliente).
+
+### Arreglos
+- Mapa de "dónde se va el tiempo": colores más claros (gris, amarillo, naranja, rojo) con su leyenda en segundos, y los nombres de curva ya no se encimen.
+- Teléfono: el selector "Comparar con" de las trazas ya no se monta sobre el texto.
+
+## [1.20.0] - 2026-12-15
+
+### Nuevo
+- **Análisis → Avanzado**: tus prácticas libres con telemetría. La app de Windows encuentra sola los archivos de Telemetrick (app de CSP) en Documentos, los procesa y los sube; los ves también en la página de resultados y en el iPhone.
+- Seis secciones por práctica: **Ritmo** (mejor vuelta, vuelta ideal, trazas metro a metro contra cualquier vuelta, mapa de dónde se va el tiempo), **Piloto** (tu ADN en medidores, puntuación por situación, pedales y lo que dicen tus datos), **Auto** (subviraje o sobreviraje, llantas, autos y pistas que mejor te van), **Constancia** (vuelta por curva y consejo por curva), **Récords** (historial, todas las vueltas, cómo se arma tu ideal) y **Comparativa** (tus combinaciones, plan para la próxima tanda y contra el otro piloto curva por curva).
+- Recuerda entrar a pits al terminar cada tanda: si sales del juego desde la pista, Telemetrick no guarda el archivo.
+
+### Arreglos
+- Tema claro: el selector de pista de la ficha de Circuitos ya se lee bien sobre el recuadro oscuro.
+
+### Base de datos
+- Tabla nueva `practices` (migración `20261216041000_practicas.sql`): una fila por práctica (piloto, auto, pista y día) con el resumen y las trazas. Todos leen; cada uno sube, cambia y borra las suyas.
+
+### Interno
+- `src/telemetria.js` lee los CSV de Telemetrick y hace el análisis en JavaScript (mismos números que el script de Python que usábamos).
+
+## [1.19.0] - 2026-12-15
+
+### Nuevo
+- Catálogo más grande: 94 autos y 16 pistas nuevas con nombre, marca, potencia, peso, foto y silueta. Entre ellos la temporada completa de F1 1991, el BTCC 2024, los TCR, 17 GT4, los Super GT GT500, varios GT3 nuevos, los NSX de los 90, Pikes Peak, Paul Ricard, Kyalami, Donington, Road Atlanta, Sachsenring, Okayama e Interlagos F1 2026.
+- Categoría nueva **Turismos**: BTCC, TCR, Super Turismo, STW y los clásicos de grupo A y DTM (BMW M3 E30, Mercedes 190E EVO II, Alfa 155). En modo parejos un turismo solo se empareja con otro turismo.
+- Categoría nueva **Super GT (GT500)**: Supra, GT-R, Z y NSX-GT.
+- En Análisis, Fórmula se separa en F1 moderna, F1 clásica y fórmulas de formación; en modo parejos no se mezclan entre sí.
+
+### Cambios
+- Las categorías nuevas aparecen marcadas en los filtros del sorteo la primera vez que abres esta versión.
+- Los GT3 de RSS (Mercedes, Porsche, Aston) ahora cuentan como GT3 en Análisis.
+
+## [1.18.3] - 2026-12-14
+
+### Cambios
+- iPhone: la app abre al instante. Se abre desde lo que ya tienes guardado en el teléfono (también tus carreras y el campeonato) y se actualiza sola por detrás.
+- iPhone: ya no se ve un momento la pantalla de sorteo de escritorio al abrir.
+- Los datos y las fotos cargan en paralelo en vez de uno tras otro.
+
+### Arreglos
+- El aviso de "momentos nuevos" ya no sale con toda la historia la primera vez que abres la app en un equipo nuevo.
+
+## [1.18.2] - 2026-12-14
+
+### Cambios
+- Hitos: el filtro por tipo de momento ahora es un menú desplegable (se ve mejor en el iPhone).
+- El repo en GitHub muestra capturas de cómo se ve la app.
+
+### Arreglos
+- Las siluetas de Riverside (todas sus variantes) y Mónaco ya no traen un cuadro blanco encima.
+
+## [1.18.1] - 2026-12-14
+
+### Cambios
+- El atajo del campeonato en Sorteo ahora muestra la silueta del circuito y la foto de cada auto de la siguiente fecha.
+
+## [1.18.0] - 2026-12-14
+
+### Nuevo
+- Hitos: nueva pestaña en Análisis con los momentos de su historia (primera victoria con una marca o en una pista, victoria número 10, fin de una racha de derrotas, récords personales y absolutos, la carrera más cerrada, foto finish, pases en la última vuelta y remontadas). Cuando pasa algo nuevo, la app te avisa.
+- Combinaciones más competitivas: qué pista con qué autos les dio las carreras más peleadas, y qué parejas de autos.
+- Evolución del mejor tiempo en la ficha de cada pista: cómo fue bajando tu mejor vuelta, cuándo la hiciste, con qué auto, tu marca anterior, cuánto mejoraste y en cuántos intentos.
+- Mejores marcas de cada piloto en Análisis → Pilotos.
+- Gráfica de la evolución de la temporada en el campeonato: puntos de cada uno fecha por fecha.
+- En Sorteo, si hay campeonato en curso, la siguiente fecha queda a un clic ("Correr fecha N").
+
+### Cambios
+- Las pestañas van en orden de lo que más usan: Sorteo, Campeonato y Carrera rápida primero; lo demás después y más discreto.
+
+### Arreglos
+- El aviso para calificar pistas y autos al terminar un campeonato ya no sale si ya calificaste todo, y solo muestra lo que te falta.
+
+## [1.17.0] - 2026-12-14
+
+### Nuevo
+- Análisis → Circuitos: "Vueltas en pelea" en la ficha de cada pista (qué parte de la carrera estuvieron a 1 segundo o menos) y la diferencia promedio vuelta a vuelta.
+- Gráfica "Brecha vuelta a vuelta" con la última carrera en esa pista: ves dónde se abrió o se cerró la pelea.
+
+### Cambios
+- Pistas más reñidas: el índice ahora mira toda la carrera y no solo el final. Pesa vueltas en pelea 35 %, diferencia promedio 25 %, diferencia al final en segundos 20 %, cambios de liderato 15 % y reparto de victorias 5 %.
+- "Dónde domina cada uno" pasa a "Dónde gana cada uno": salen las pistas donde cada uno ha ganado, de mayor a menor porcentaje, y una ★ si domina.
+
+## [1.16.1] - 2026-12-14
+
+### Arreglos
+- Ritmo en el índice de rendimiento ya no sale en 0: se calcula con tus vueltas limpias y tu carrera típica, y ya no cuentan las carreras donde alguien abandonó o se desconectó (más de 10 % de diferencia), que inflaban el promedio.
+
+## [1.16.0] - 2026-12-14
+
+### Nuevo
+- Análisis → Pilotos ya funciona (antes solo contaba carreras): índice de rendimiento de 0 a 100 de cada uno, armado con ritmo, consistencia, victorias, resultados y récords, con una barra por cada parte.
+- Consistencia de cada piloto: cuánto varían tus vueltas, qué tan lejos queda tu vuelta normal de la mejor, cuántas vueltas caen a medio por ciento de tu ritmo y cuántas haces sin cortar.
+- Evolución: una línea con tu regularidad en las últimas carreras y si vas mejorando o empeorando.
+- Puedes ver todas las carreras o solo las últimas 15, y cambiar cuánto pesa cada parte del índice.
+
+## [1.15.7] - 2026-12-14
+
+### Nuevo
+- Pestaña "Carrera rápida": eliges la pista (y su variante) y el auto de cada piloto, o los pides al azar con "Todo al azar", "Al azar" para la pista, "Autos al azar" o ⟳ por piloto. Opción "Mismo auto para todos".
+- Avisa si la pista no es la ideal para esos autos o si los autos no están parejos, pero te deja correr igual.
+- "Arrancar servidor" levanta el servidor directo desde la app de Windows; en la versión web prepara la carrera y sus archivos. Solo aparece lo que tienen instalado todos.
+
+## [1.15.6] - 2026-12-14
+
+### Nuevo
+- Recomendados nuevos en Contenido: Toyota GR Yaris (de Fuzo, el de los TCR), Lexus LFA Nürburgring Package (de Jerry Wei, gratis) y el paquete de 9 Honda NSX de los 90 (Some1 y Arch, pide CSP).
+
+## [1.15.5] - 2026-12-14
+
+### Cambios
+- Listado oficial de Contenido al día: las 11 pistas y 16 autos recomendados que ya instalaste pasan al listado con su enlace de descarga, versión y notas, así tu amigo ve qué le falta y dónde bajarlo.
+- Nueva recomendada: Paul Ricard de Strarck3D, la versión que sí es de Assetto Corsa (WTCC, Blancpain, 24 h y práctica).
+- Los autos y pistas que vienen con el juego (BMW, Lotus, Ferrari 458, F40, Pagani, Monza, Spa, Mugello, Imola y otros) ya dicen "Viene con el juego" en vez de mandarte a buscarlos.
+
+### Arreglos
+- Se quitaron del listado las descargas que no sirven: el Paul Ricard 71-85 (es de rFactor, no de Assetto Corsa), los paquetes de pinturas de URD y RSS que necesitan autos de pago que no tenemos, y el complemento de lluvia de Hockenheim como recomendada aparte (ahora va como nota de la pista).
+
+## [1.15.4] - 2026-12-14
+
+### Arreglos
+- "⟳ Actualizar" en Contenido espera a terminar de subir tu lista antes de traer la de tu amigo, dice en qué paso va ("Revisando tu carpeta…", "Trayendo la lista de tu amigo…") y avisa si no pudo leer la carpeta.
+- Al actualizar, las listas que tenías abiertas se quedan abiertas.
+- Thomson Road Grand Prix y otras pistas con nombre largo ya se reconocen como instaladas.
+
+### Cambios
+- Arriba de Contenido se ve cuántas pistas y autos tienes en tu PC y a qué hora se revisó. El aviso de abajo dice cuántas pistas y autos nuevos encontró.
+
+## [1.15.3] - 2026-12-14
+
+### Arreglos
+- Las recomendadas por instalar ahora se dan cuenta de lo que ya instalaste: las reconoce por nombre (no traían carpeta) y, al tocar "⟳ Actualizar", marcan "✓ Ya la tienes · Falta: GeorgeLBS". Cuando las tienen los dos, desaparecen.
+
+### Cambios
+- Pestaña Contenido en otro orden: primero las recomendadas (las que te faltan a ti, arriba) y al final "Lo que le falta a cada uno", cerrado; tocas el nombre para ver la lista.
+
+## [1.15.2] - 2026-12-14
+
+### Cambios
+- **El listado oficial ahora es todo lo que tienen entre los dos** (más las recomendadas con enlace). Cada uno ve lo que le falta para tener lo mismo que el otro.
+- **Botón "⟳ Actualizar"** en la pestaña Contenido: vuelve a leer tu carpeta de Assetto Corsa, trae la lista más nueva de tu amigo y te dice qué le falta a cada uno.
+- Cada tarjeta dice de quién es ("Tú (juzupan)" o "GeorgeLBS"), con su foto, qué significa lo que falta y de cuándo es la lista de tu amigo.
+
+## [1.15.1] - 2026-12-14
+
+### Cambios
+- Pestaña Contenido más clara: cada tarjeta dice de quién es ("Tú (juzupan)" o "GeorgeLBS"), con su foto, y explica qué significa lo que le falta a cada uno.
+
+## [1.15.0] - 2026-12-14
+
+### Nuevo
+- **Listado oficial y lo que le falta a cada uno:** nueva pestaña "Contenido" en la app de Windows. Compara lo que tiene instalado cada piloto contra el listado oficial de pistas y autos (las 70 pistas y 279 autos que ya tienen) y muestra lo que le falta a cada uno, con su botón "Descargar". Lo que no tiene enlace todavía trae "Buscar" en Overtake.gg, y lo de Kunos dice que viene con el juego o un DLC.
+- **Recomendadas por instalar:** la misma pestaña trae 25 pistas y autos recomendados de Overtake.gg con su enlace, su versión y si piden Custom Shaders Patch (CSP).
+- **Fuera del listado:** también ves lo que alguno tiene instalado pero no está en el listado, para decidir si lo agregan.
+
+## [1.14.0] - 2026-12-14
+
+### Nuevo
+- **Sorteo por piloto:** en el sorteo, cada placa tiene "⟳ Otro auto para…". Sortea solo el auto de ese piloto, parejo con el del otro y acorde a la pista. El otro auto, su color y la pista no cambian.
+- **Cambiar autos del campeonato con un toque:** "⟳ Sortear autos" sortea autos nuevos para los dos, y "⟳ Otro auto" en cada auto sortea solo el de ese piloto. Se aplica a las fechas que faltan, y si alguna pista deja de quedarles, se vuelve a sortear sola. Con autos por fecha, cada fecha tiene "⟳ Autos".
+
+### Cambios
+- "Elegir" sigue disponible para escoger los autos a mano, y ahora trae "⟳ Sortear" junto a cada piloto y "⟳ Sortear los dos".
+
+## [1.13.0] - 2026-12-14
+
+### Nuevo
+- **Cambiar autos en el campeonato:** "Cambiar autos" en la tarjeta de autos (o "Autos" en cada fecha, si cambian por fecha). Sirve antes de empezar o para las fechas que faltan; las ya corridas no se tocan. Si una pista no les queda a los autos nuevos, la vuelve a sortear (se puede desmarcar).
+- **Sorteo más variado:** nueva opción "Variar más" (activada). Lo que salió en los últimos sorteos y carreras sale bastante menos: el mismo auto, la misma marca, la misma pista y pistas parecidas (mismo tipo o largo similar). En pruebas de 30 sorteos seguidos, los autos repetidos bajaron a menos de la mitad y las marcas repetidas un 40 %.
+
+### Cambios
+- "Preferir lo mejor calificado" pesa menos: las pistas y autos de 5 estrellas siguen saliendo más, pero ya no acaparan el sorteo.
+- El segundo auto de cada sorteo también respeta las estrellas y la variedad (antes solo el primero).
+
+## [1.12.0] - 2026-12-14
+
+### Nuevo
+- **Elegir con qué auto corre cada uno en el campeonato:** al crear un campeonato hay una tercera opción, "Elegimos los autos". Cada piloto escribe o busca su auto en la lista, y el calendario sortea pistas que les queden bien a esos autos. Si los autos no son parejos, la app avisa, pero deja seguir.
+
+## [1.11.0] - 2026-12-14
+
+### Nuevo
+- **La foto del auto cambia según el color:** en el sorteo y en el campeonato, la foto muestra el color que les tocó (o el que elijas en la lista), tomada de la vista previa de ese color en tu carpeta de Assetto Corsa. Si un color no trae vista previa, se queda la foto normal del auto.
+
+### Cambios
+- En el iPhone y en la página de resultados se sigue viendo la foto del color por defecto, porque ahí no está la carpeta del juego.
+
+## [1.10.1] - 2026-12-14
+
+### Cambios
+- El campeonato muestra la foto de los autos: con los mismos autos todo el campeonato hay una tarjeta "Autos del campeonato" con la foto, el auto y el color de cada piloto; con autos nuevos en cada fecha, cada fecha lleva la miniatura de sus autos.
+
+## [1.10.0] - 2026-12-14
+
+### Nuevo
+- **Otra pista para una sola fecha:** en el calendario del campeonato, cada fecha que todavía no se corrió tiene el botón "⟳ Otra pista". Sortea otra pista acorde a los autos de esa fecha, sin repetir las demás, y deja el resto del calendario igual.
+- **Pausar y reanudar campeonatos:** con "Pausar" el campeonato queda guardado tal como va y pueden empezar otro. Los que están en pausa aparecen en la sección "En pausa" con "Reanudar". Si hay otro en curso, al reanudar te pide confirmar y deja el actual en pausa.
+
+### Cambios
+- Al reanudar, las carreras que corrieron mientras el campeonato estaba en pausa no se cuentan para sus fechas.
+
+### Base de datos
+- Los campeonatos aceptan el estado "en pausa" y guardan cuándo se reanudaron. Se aplica solo al publicar.
+
+### Interno
+- Los cambios a la base de datos se aplican solos: al llegar a `main`, el pipeline corre en Supabase las migraciones nuevas de `supabase/migrations/`. Ya no hay que pegar SQL a mano.
+
+## [1.9.1] - 2026-12-12
+
+### Arreglos
+- Tu foto de perfil ahora aparece junto a tu nombre aunque no hayas llenado "Tu nombre en Assetto Corsa": la app te reconoce por tu nombre para mostrar o por tu correo. El campo se llena solo si encuentra tu nombre en las carreras.
+- La foto también sale en el marcador de arriba, en las etiquetas de piloto del sorteo, en el ganador de cada carrera y en el marcador del iPhone.
+- Al guardar la foto se actualizan al instante el marcador, el sorteo y el campeonato, y en el equipo de tu amigo sin recargar.
+- Si la foto no se puede guardar, el mensaje dice el motivo exacto.
+
+## [1.9.0] - 2026-12-12
+
+### Nuevo
+- **Mi cuenta**: toca tu nombre arriba a la derecha (en el iPhone, en Más → Cuenta) para:
+  - Poner **foto de perfil** (se recorta en cuadrado y se achica sola) y tu **nombre para mostrar**.
+  - Indicar tu **nombre en Assetto Corsa**: así tu foto sale junto a tus victorias y en la tabla del campeonato.
+  - **Cambiar la contraseña** (pide la actual) y **cambiar el correo** (llega un enlace para confirmar).
+  - **Cerrar sesión** aquí o en todos los dispositivos.
+- **¿Olvidaste tu contraseña?** en la pantalla de entrada: te llega un enlace que abre la página de resultados para poner una nueva.
+
+### Cambios
+- Los sorteos y calificaciones guardan tu nombre para mostrar en vez de la parte del correo.
+
+### Base de datos
+- Tabla `profiles` (nombre, nombre en AC y foto). Hay que correr `supabase_schema.sql` en Supabase.
+
+## [1.8.2] - 2026-12-12
+
+### Cambios
+- **App del iPhone rediseñada siguiendo el estilo de iOS**: colores y letra del sistema, listas agrupadas, control segmentado, título grande que se achica al bajar y barra de pestañas flotante. Modo claro y oscuro según el teléfono.
+- La app del iPhone ahora es solo para resultados y estadísticas: pestañas Resultados, Campeonato, Análisis y Más. Los sorteos y los campeonatos se arman en la app de Windows.
+- Resumen con marcador de victorias entre los dos pilotos. Récords en lista: auto, pista, piloto y tiempo.
+- Campeonato con barra de avance, clasificación y calendario; los anteriores se abren para ver carrera por carrera.
+- En Más calificas pistas y autos con estrellas.
+
+### Arreglos
+- Los campos de correo y contraseña ya no muestran un borde que se sale.
+- En la hoja de fin de temporada los nombres y las estrellas ya no se salen de la pantalla.
+- Los trazados de las pistas aparecen en las carreras y el calendario aunque las fotos terminen de cargar después.
+
+### Interno
+- Se quitó la letra Archivo de la app del iPhone (ahora usa la del sistema). Pantallas de inicio regeneradas con los nuevos fondos.
+
+## [1.8.1] - 2026-12-12
+
+### Nuevo
+- **Tema claro y oscuro automático** en la app de Windows, la versión web y la página de resultados: siguen el modo de tu computadora o teléfono. En modo claro, el semáforo, la tarjeta de la pista y la cabecera del campeonato quedan oscuros, como gráfica de TV.
+
+## [1.8.0] - 2026-12-12
+
+### Nuevo
+- **App del iPhone rediseñada**: fondo claro (u oscuro, según el modo del teléfono), títulos grandes en letra ancha, tarjeta oscura con el semáforo y la pista, pestañas con raya roja, botones redondeados y barra de pestañas flotante.
+- Los filtros del sorteo se abren en una hoja desde abajo con el botón "Filtros y ajustes"; la pantalla del sorteo queda solo con el resultado.
+- Resultados en tres pestañas: Resumen, Carreras y Récords. Cada carrera se ve como tabla: posición, piloto con su auto, tiempo final o diferencia y mejor vuelta. Tocar la carrera abre la ficha de la pista.
+- Campeonato con una tarjeta por fecha (pista, autos, estado y trazado) y tabla de posiciones numerada.
+- Pantalla "Más" con tu perfil, el catálogo y la versión.
+- Vibración suave al terminar el sorteo y al cambiar de pestaña (iPhone con iOS 18 o más nuevo).
+
+### Arreglos
+- La app del iPhone ya no se queda en una versión vieja: al abrirla o volver a ella revisa si hay versión nueva y se recarga sola. Con conexión siempre abre la última publicada; sin conexión, la última que guardó.
+
+### Interno
+- Las fotos se guardan aparte y solo se bajan de nuevo si cambian.
+- La letra de los títulos (Archivo, licencia libre OFL) va incluida en la app para que funcione sin conexión.
+
+## [1.7.0] - 2026-12-12
+
+### Nuevo
+- **App para iPhone (PWA)** en https://juzupan.github.io/sorteo-asseto-publico/app/: se instala desde Safari con "Compartir → Agregar a inicio". Tiene todo menos el servidor de AC: sorteo, campeonatos, calificaciones, resultados y análisis, con la misma cuenta.
+- Funciona sin conexión y avisa con "Actualizar" cuando hay versión nueva. Ícono propio y pantalla de inicio para cada iPhone.
+- Interfaz estilo iOS solo en el teléfono: pestañas abajo (Sorteo, Campeonato, Resultados, Análisis y Más), título grande que se compacta al bajar, listas agrupadas, interruptores y hoja inferior para calificar.
+- "Compartir" usa la hoja nativa de iOS (WhatsApp, Mensajes…).
+
+### Cambios
+- En el teléfono el contenido sorteable sale del cruce de lo que tienen instalado todos (inventarios), porque ahí no hay carpeta de AC.
+- La app de escritorio y la página web siguen con el estilo de transmisión TV.
+
+### Interno
+- `CLAUDE.md`: sección "Cómo colaborar" (ramas, Pull Requests y quién sube la versión).
+- La revisión de sintaxis también cubre el service worker.
+
+## [1.6.0] - 2026-12-11
+
+### Nuevo
+- **Pestaña Análisis** (también en la página web):
+  - Circuitos: ranking de pistas más reñidas y "Dónde domina cada uno" (70 % o más de victorias con al menos 3 carreras).
+  - Ficha por pista: más victorias, último ganador, récord absoluto y por auto, diferencia promedio 1.º–2.º, victorias por piloto y últimas carreras.
+  - Índice de competitividad de 0 a 100: qué tan cerradas terminan las carreras, qué tan repartidas están las victorias y los cambios de liderato.
+  - Marcas y categorías: carreras, victorias y ritmo de cada piloto por marca o categoría (GT3, GT4, GTE y Copa separadas), con lo mejor y lo peor de cada uno.
+  - Pilotos: cuántas carreras tienen vueltas guardadas, base para la consistencia.
+- Cada carrera guarda el tiempo de cada vuelta, los cortes de pista por vuelta y los choques contra autos y contra el muro.
+- Tocar una pista en "Récords por pista" abre su ficha.
+
+### Cambios
+- Las carreras viejas que siguen en `server\results` se completan solas con sus vueltas al abrir la app.
+- El ritmo se mide como % detrás del más rápido de cada carrera, para comparar pistas distintas. Con vueltas guardadas usa la vuelta típica limpia (sin la primera, sin cortes ni trompos).
+
+## [1.5.0] - 2026-12-11
+
+### Nuevo
+- Rediseño completo con estilo de **gráfica de transmisión de TV**: placas con corte en ángulo, tiempos en letra monoespaciada y sin la franja roja y blanca.
+- Sorteo: marcador general fijo arriba (con siglas tipo F1), placas de piloto con siglas, **cara a cara** de los autos (potencia, peso/potencia y velocidad máxima) y franja de carrera con vueltas, minutos y récord de la pista.
+- Semáforo de largada: las luces se encienden una por una, esperan un tiempo al azar y al apagarse entran las placas animadas.
+
+### Cambios
+- Posiciones con placas "P1/P2" y etiqueta "Campeón" en vez de emojis de trofeo.
+- Casillas, botones y títulos rediseñados en todas las pantallas y en la página de resultados.
+- En el celular los indicadores de Resultados van de dos en dos.
+
+### Arreglos
+- "ganó las últimas 1" ahora dice "ganó la última".
+
+## [1.4.1] - 2026-12-11
+
+### Nuevo
+- Al terminar un campeonato aparece una ventana con el campeón, la tabla y las pistas y autos de la temporada para calificarlos. "Listo" no la vuelve a mostrar; "Después" la guarda para la próxima vez. También se abre desde Campeonatos anteriores.
+
+## [1.4.0] - 2026-12-11
+
+### Nuevo
+- Calificaciones de 1 a 5 estrellas para pistas y autos, por piloto. El sorteo prefiere lo mejor calificado (se puede apagar) y el tablero muestra los favoritos de cada uno.
+- Campeonatos anteriores se abren con el desglose fecha por fecha: posición, puntos, vuelta rápida y total.
+- La versión se ve en la esquina de la app y de la página.
+
+### Cambios
+- La IA que llena la parrilla ya no suma puntos ni cuenta para ganador, marcador, récords ni rivales (se distingue por el GUID de Steam). Las carreras viejas se corrigen al volver a leer los archivos.
+- Las vueltas se calculan con el ritmo real de sus carreras en esa pista; sin datos de la pista, la fórmula se corrige con todas las carreras.
+
+### Base de datos
+- Tabla `ratings` y permiso para actualizar las carreras propias (correr `supabase_schema.sql`).
+
+## [1.3.2] - 2026-12-11
+
+### Cambios
+- El campeonato siempre sortea autos parejos entre pilotos, aunque el sorteo normal esté en modo libre.
+- Velocidad máxima estimada por peso/potencia para autos que no la traen, para que no se cuelen pares muy distintos.
+
+### Arreglos
+- Al levantar el servidor ya no falla con "src and dest cannot be the same" cuando Content Manager usa enlaces o junctions en `server\content`.
+
+## [1.3.1] - 2026-12-11
+
+### Cambios
+- Campeonato con autos fijos: busca un juego de autos con pistas acordes para todas las fechas. Con autos por fecha, vuelve a sortear hasta encontrar pista acorde sin repetir.
+- El calendario ya no toca la lista de "no repetir pistas" del sorteo normal. Las fechas sin pista ideal quedan marcadas.
+
+## [1.3.0] - 2026-12-10
+
+### Nuevo
+- Diferencia de tiempos entre pilotos (ritmo por vuelta, mejor vuelta y tiempo final), visible solo para la cuenta dueña.
+
+## [1.2.0] - 2026-12-10
+
+### Nuevo
+- Modo campeonato con calendario sorteado y puntos tipo F1.
+- Récords por auto y pista.
+- Actualizaciones automáticas desde las Releases del repo público.
+- Página de resultados en GitHub Pages.
+
+## [1.1.0] - 2026-12-10
+
+### Nuevo
+- Primera versión de la app de Windows: sorteo de pista y autos, servidor dedicado, resultados compartidos con Supabase y pipeline de compilación.
